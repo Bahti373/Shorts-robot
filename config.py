@@ -5,8 +5,9 @@ load_dotenv()
 
 # Секретные ключи (будут подтягиваться из настроек GitHub Secrets)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "")
-ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB")
+ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY")
+
+ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
 
 # Настройки видео (YouTube Shorts 9:16)
 VIDEO_WIDTH = 1080
