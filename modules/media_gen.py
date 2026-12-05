@@ -1,5 +1,5 @@
 import os
-import requests
+import base64
 from openai import OpenAI
 from elevenlabs.client import ElevenLabs
 import config
@@ -21,14 +21,14 @@ def generate_voice(text: str, output_path: str) -> str:
 
 def generate_image(prompt: str, output_path: str) -> str:
     response = openai_client.images.generate(
-        model="dall-e-3",
+        model="gpt-image-2.6-flare",
         prompt=prompt,
-        size="1024x1792",
-        quality="standard",
+        size="1024x1536",
+        quality="medium",
         n=1
     )
-    image_url = response.data[0].url
-    img_data = requests.get(image_url).content
+    image_base64 = response.data[0].b64_json
+    img_data = base64.b64decode(image_base64)
     with open(output_path, "wb") as f:
         f.write(img_data)
     return output_path
