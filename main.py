@@ -18,19 +18,7 @@ def run_pipeline():
     video_path = create_video(assets)
     print(f"Видео готово: {video_path}")
 
-    print("4. Загружаем видео на YouTube...")
-    video_id = upload_short(
-        video_path=video_path,
-        title=script_data["title"],
-        description=script_data["description"],
-        privacy_status="private"
-    )
-    print(f"Готово! Видео загружено на YouTube, ID: {video_id}")
-
-    # Очищаем временные файлы после успешной загрузки
-    if os.path.exists(config.OUTPUT_DIR):
-        shutil.rmtree(config.OUTPUT_DIR)
-        os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-
-if __name__ == "__main__":
+    if __name__ == "__main__":
     run_pipeline()
+
+    
