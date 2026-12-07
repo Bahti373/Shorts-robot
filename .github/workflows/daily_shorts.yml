@@ -1,33 +1,21 @@
 name: Auto YouTube Shorts
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '0 15 * * *'
-
+on: [workflow_dispatch]
 jobs:
-  build-and-upload:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Скачиваем код проекта
-        uses: actions/checkout@v4
-
-      - name: Устанавливаем Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Устанавливаем FFmpeg для видеомонтажа
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
-      - name: Устанавливаем библиотеки
-        run: pip install -r requirements.txt
-
-      - name: Запускаем создание и загрузку Shorts
-        env:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt
+      - env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: python main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube-short-video
+          path: output/
